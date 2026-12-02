@@ -259,7 +259,7 @@ b.classList.add('on');b.setAttribute('aria-selected','true');document.getElement
   if(!d||typeof d.showModal!=='function')return;  /* 지원하지 않는 브라우저는 바로 링크로 이동 */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href*="scopus.com/results/results.uri"]');
-    if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(!a||a.closest('#scopusNote')||e.ctrlKey||e.metaKey||e.shiftKey)return;  /* 안내 창 안의 'Scopus에서 열기'는 그대로 이동(2026-12-02 버그 수정) */
     e.preventDefault();go.href=a.href;d.showModal();
   });
   go.addEventListener('click',function(){d.close();});
