@@ -230,13 +230,17 @@ b.classList.add('on');b.setAttribute('aria-selected','true');document.getElement
 <style>
 #scopusNote{border:none;border-radius:14px;padding:16px 18px 14px;max-width:420px;width:calc(100% - 32px);max-height:calc(100vh - 24px);color:#1c2430;background:#fff;box-shadow:0 12px 40px rgba(10,25,60,.25)}
 #scopusNote::backdrop{background:rgba(10,20,40,.45)}
-#scopusNote h3{margin:0 0 6px;font-size:15.5px}
+#scopusNote h3{margin:0 0 6px;font-size:15.5px}#snTitle:focus{outline:none}   /* 창이 열릴 때 첫 링크에 포커스 테두리가 생기지 않게 제목에 포커스 */
 #scopusNote p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:#3d4a5c}
 #scopusNote .snTip{font-size:12px;color:#6b7788;margin:0 0 8px;line-height:1.45}
 #scopusNote .snList{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5;color:#3d4a5c}
 #scopusNote .snList li+li{margin-top:4px}
 #scopusNote .snLib{color:#1f5fa8;text-decoration:underline;text-underline-offset:3px}
 #scopusNote .snNote{font-size:12px;color:#6b7788}
+#scopusNote .snOff{background:#e8f3fc;border:1px solid #cfe3f6;border-radius:10px;padding:9px 12px 8px;margin:2px 0 12px}   /* 교외 접속 안내: 하늘색 상자·작은 글씨(연구자 지시 2026-12-02) */
+#scopusNote .snOff p{font-size:12.5px;margin:0 0 4px}
+#scopusNote .snOff .snList{font-size:12.5px;line-height:1.5;margin:0;padding-left:18px}
+#scopusNote .snOff .snNote{font-size:11.5px}
 #scopusNote .snBtns{display:flex;justify-content:flex-end;gap:8px}
 #scopusNote .snBtns button,#scopusNote .snGo{font:inherit;font-size:13.5px;font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
 #scopusNote .snBtns button{background:#fff;border:1px solid #cfd6e0;color:#3d4a5c}
@@ -244,14 +248,16 @@ b.classList.add('on');b.setAttribute('aria-selected','true');document.getElement
 @media print{#scopusNote{display:none}}
 </style>
 <dialog id="scopusNote" aria-labelledby="snTitle">
-  <h3 id="snTitle">Scopus 문헌 목록 열기 안내</h3>
+  <h3 id="snTitle" tabindex="-1" autofocus>Scopus 문헌 목록 열기 안내</h3>
   <p>Scopus는 <b>교내 인터넷망</b>에서 접속하면 바로 볼 수 있습니다.</p>
   <p class="snTip">※ 교내에서 접속했는데 로그인 창이 뜨면, 브라우저의 시크릿 모드로 열거나 쿠키를 삭제한 뒤 다시 접속해 주세요.</p>
+  <div class="snOff">
   <p class="snSub"><b>교외</b>에서는 다음 중 한 가지 방법으로 이용할 수 있습니다.</p>
   <ol class="snList">
     <li><a class="snLib" href="https://library.yonsei.ac.kr/login" target="_blank" rel="noopener"><b>연세대학교 도서관 홈페이지</b> ↗</a>에 로그인 후 이용<br><span class="snNote">로그인하면 교외접속이 자동으로 인증됩니다.</span></li>
     <li><b>Scopus 개인 계정</b>으로 로그인 후 이용<br><span class="snNote">계정이 없으면 Scopus에서 회원가입이 필요합니다.</span></li>
   </ol>
+  </div>
   <div class="snBtns"><button type="button" class="snClose">닫기</button><a id="snGo" class="snGo" href="#" target="_blank" rel="noopener">Scopus에서 열기 ↗</a></div>
 </dialog>
 <script>(function(){
