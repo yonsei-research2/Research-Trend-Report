@@ -227,4 +227,43 @@ t.querySelectorAll('button.tab').forEach(function(x){x.classList.remove('on');x.
 t.querySelectorAll('.tabp').forEach(function(p){p.classList.remove('on');});
 b.classList.add('on');b.setAttribute('aria-selected','true');document.getElementById(b.getAttribute('data-p')).classList.add('on');});});});</script>
 <script>(function(){var s=document.getElementById('wc-explorer'),f=document.querySelector('iframe.wcframe.embed');if(!s||!f)return;var done=false;async function load(){if(done)return;done=true;var b=Uint8Array.from(atob(s.textContent),function(c){return c.charCodeAt(0)});var h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();f.srcdoc=h;}var box=f.closest('details');if(!box)load();else box.addEventListener('toggle',function(){if(box.open)load();});})();</script>
+<style>
+#scopusNote{border:none;border-radius:14px;padding:16px 18px 14px;max-width:420px;width:calc(100% - 32px);max-height:calc(100vh - 24px);color:#1c2430;background:#fff;box-shadow:0 12px 40px rgba(10,25,60,.25)}
+#scopusNote::backdrop{background:rgba(10,20,40,.45)}
+#scopusNote h3{margin:0 0 6px;font-size:15.5px}
+#scopusNote p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:#3d4a5c}
+#scopusNote .snTip{font-size:12px;color:#6b7788;margin:0 0 8px;line-height:1.45}
+#scopusNote .snList{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5;color:#3d4a5c}
+#scopusNote .snList li+li{margin-top:4px}
+#scopusNote .snLib{color:#1f5fa8;text-decoration:underline;text-underline-offset:3px}
+#scopusNote .snNote{font-size:12px;color:#6b7788}
+#scopusNote .snBtns{display:flex;justify-content:flex-end;gap:8px}
+#scopusNote .snBtns button,#scopusNote .snGo{font:inherit;font-size:13.5px;font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+#scopusNote .snBtns button{background:#fff;border:1px solid #cfd6e0;color:#3d4a5c}
+#scopusNote .snGo{background:#1f5fa8;border:1px solid #1f5fa8;color:#fff}
+@media print{#scopusNote{display:none}}
+</style>
+<dialog id="scopusNote" aria-labelledby="snTitle">
+  <h3 id="snTitle">Scopus 문헌 목록 열기 안내</h3>
+  <p>Scopus는 <b>교내 인터넷망</b>에서 접속하면 바로 볼 수 있습니다.</p>
+  <p class="snTip">※ 교내에서 접속했는데 로그인 창이 뜨면, 브라우저의 시크릿 모드로 열거나 쿠키를 삭제한 뒤 다시 접속해 주세요.</p>
+  <p class="snSub"><b>교외</b>에서는 다음 중 한 가지 방법으로 이용할 수 있습니다.</p>
+  <ol class="snList">
+    <li><a class="snLib" href="https://library.yonsei.ac.kr/login" target="_blank" rel="noopener"><b>연세대학교 도서관 홈페이지</b> ↗</a>에 로그인 후 이용<br><span class="snNote">로그인하면 교외접속이 자동으로 인증됩니다.</span></li>
+    <li><b>Scopus 개인 계정</b>으로 로그인 후 이용<br><span class="snNote">계정이 없으면 Scopus에서 회원가입이 필요합니다.</span></li>
+  </ol>
+  <div class="snBtns"><button type="button" class="snClose">닫기</button><a id="snGo" class="snGo" href="#" target="_blank" rel="noopener">Scopus에서 열기 ↗</a></div>
+</dialog>
+<script>(function(){
+  var d=document.getElementById('scopusNote'),go=document.getElementById('snGo');
+  if(!d||typeof d.showModal!=='function')return;  /* 지원하지 않는 브라우저는 바로 링크로 이동 */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="scopus.com/results/results.uri"]');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();go.href=a.href;d.showModal();
+  });
+  go.addEventListener('click',function(){d.close();});
+  d.querySelector('.snClose').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();</script>
 <script>document.querySelectorAll("button.tlink").forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById(b.getAttribute("aria-controls"));var o=r.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});});</script><script>document.querySelectorAll("button.slink").forEach(function(b){b.addEventListener("click",function(){var g=b.getAttribute("data-group"),o=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll("tr.ssub."+g).forEach(function(r){r.classList.toggle("open",o);});b.setAttribute("aria-expanded",o?"true":"false");});});</script><script>document.querySelectorAll("button.alink").forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById(b.getAttribute("aria-controls")),o=b.getAttribute("aria-expanded")!=="true";r.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});</script></body></html>
